@@ -1,6 +1,21 @@
 # 🏢 Sistema TCP - Gestión de Negocios
 
-Sistema de gestión de negocios basado en **Gaceta Oficial No. 78 de 2024** (Cuba). Permite registrar y administrar TCP, MIPYMES y Cooperativas con sus respective socios y actividades económicas.
+**Sistema de gestión de negocios basado en Gaceta Oficial No. 78 de 2024 (Cuba).**
+
+---
+
+## 👥 Creadores y Equipo
+
+| Rol | Nombre | Descripción |
+|-----|--------|-------------|
+| **Creador** | **Felix Rodríguez Roble** | Ingeniero y desarrollador principal |
+| **Asistente IA** | **IAFasioBoy** | Agente de IA que diseñó y desarrolló el sistema |
+
+Sistema creado con la asistencia de **IAFasioBoy**, quien analizó el código fuente del proyecto principal [tecnotactil-ia](https://github.com/tecnotactil-ia/tecnotactil-ia) y extrajo la lógica necesaria para crear esta miniapp de gestión de negocios.
+
+---
+
+Sistema de gestión de negocios que permite registrar y administrar TCP, MIPYMES y Cooperativas con sus respective socios y actividades económicas.
 
 ## 📋 Tabla de Contenido
 
@@ -55,13 +70,13 @@ git --version       # Debe mostrar 2.0 o superior
 ### Paso 1: Clonar el repositorio
 
 ```bash
-# Ir al directorio de trabajo
-cd /home/molt/.openclaw/workspace
+# Ir al directorio donde deseas trabajar
+cd /ruta/de/tu/proyecto
 
-# Clonar (si no existe)
-git clone https://github.com/TU_USUARIO/sistema_tcp.git
+# Clonar el repositorio
+git clone https://github.com/tecnotactil-ia/sistema_tcp.git
 
-# Entrar al directorio
+# Entrar al directorio del proyecto
 cd sistema_tcp
 ```
 
@@ -74,9 +89,9 @@ python3 -m venv venv
 # Activar el entorno virtual
 source venv/bin/activate
 
-# Verificar que está activo (debe aparecer (venv) al inicio)
+# Verificar que está activo
 which python
-# Debe mostrar: /home/molt/.openclaw/workspace/sistema_tcp/venv/bin/python
+# Debe mostrar: /ruta/de/tu/proyecto/sistema_tcp/venv/bin/python
 ```
 
 ### Paso 3: Instalar dependencias
@@ -153,7 +168,7 @@ psql -h localhost -U molt -d sistema_tcp -c "\dt"
 
 ```bash
 # Volver al directorio del proyecto
-cd /home/molt/.openclaw/workspace/sistema_tcp
+cd sistema_tcp
 
 # Activar entorno virtual si no está activo
 source venv/bin/activate
@@ -174,7 +189,7 @@ python run.py
 ### Modo Desarrollo (con hot reload)
 
 ```bash
-cd /home/molt/.openclaw/workspace/sistema_tcp
+cd sistema_tcp
 source venv/bin/activate
 python run.py
 ```
@@ -184,7 +199,7 @@ El servidor estará disponible en: **http://localhost:5000**
 ### Modo Producción (Gunicorn)
 
 ```bash
-cd /home/molt/.openclaw/workspace/sistema_tcp
+cd sistema_tcp
 source venv/bin/activate
 
 # Instalar gunicorn si no está instalado
@@ -230,7 +245,7 @@ gunicorn -w 4 -b 127.0.0.1:5000 run:app --daemon
        
        # Archivos estáticos (opcional - servir directamente)
        location /static/ {
-           alias /home/molt/.openclaw/workspace/sistema_tcp/app/static/;
+           alias /ruta/a/tu/proyecto/sistema_tcp/app/static/;
            expires 30d;
        }
    }
@@ -257,10 +272,10 @@ Description=Sistema TCP - Gestión de Negocios
 After=network.target postgresql.service
 
 [Service]
-User=molt
-WorkingDirectory=/home/molt/.openclaw/workspace/sistema_tcp
-Environment="PATH=/home/molt/.openclaw/workspace/sistema_tcp/venv/bin"
-ExecStart=/home/molt/.openclaw/workspace/sistema_tcp/venv/bin/gunicorn -w 4 -b 127.0.0.1:5000 run:app
+User=tu_usuario
+WorkingDirectory=/ruta/a/tu/proyecto/sistema_tcp
+Environment="PATH=/ruta/a/tu/proyecto/sistema_tcp/venv/bin"
+ExecStart=/ruta/a/tu/proyecto/sistema_tcp/venv/bin/gunicorn -w 4 -b 127.0.0.1:5000 run:app
 Restart=always
 
 [Install]
