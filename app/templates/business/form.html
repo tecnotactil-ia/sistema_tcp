@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - Sistema TCP{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">{{ title }}</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {{ form.hidden_tag() }}
+                    
+                    <h5 class="mb-3">Información General</h5>
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            {{ form.name.label(class="form-label") }}
+                            {{ form.name(class="form-control") }}
+                            {% for error in form.name.errors %}
+                                <div class="text-danger small">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form.business_type.label(class="form-label") }}
+                            {{ form.business_type(class="form-select") }}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.legal_form.label(class="form-label") }}
+                            {{ form.legal_form(class="form-select") }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.mipyme_size.label(class="form-label") }}
+                            {{ form.mipyme_size(class="form-select") }}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.legal_name.label(class="form-label") }}
+                            {{ form.legal_name(class="form-control") }}
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            {{ form.tax_id.label(class="form-label") }}
+                            {{ form.tax_id(class="form-control") }}
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            {{ form.mercantile_registration.label(class="form-label") }}
+                            {{ form.mercantile_registration(class="form-control") }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.description.label(class="form-label") }}
+                        {{ form.description(class="form-control", rows=3) }}
+                    </div>
+                    
+                    <h5 class="mb-3">Ubicación</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.province.label(class="form-label") }}
+                            {{ form.province(class="form-control") }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.municipality.label(class="form-label") }}
+                            {{ form.municipality(class="form-control") }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.address.label(class="form-label") }}
+                        {{ form.address(class="form-control") }}
+                    </div>
+                    
+                    <h5 class="mb-3">Contacto</h5>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.email.label(class="form-label") }}
+                            {{ form.email(class="form-control") }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.phone.label(class="form-label") }}
+                            {{ form.phone(class="form-control") }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.employee_count.label(class="form-label") }}
+                        {{ form.employee_count(class="form-control") }}
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        {{ form.submit(class="btn btn-primary btn-lg") }}
+                        <a href="{{ url_for('business.dashboard') }}" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

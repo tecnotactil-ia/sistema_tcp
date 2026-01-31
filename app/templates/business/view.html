@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}{{ business.name }} - Sistema TCP{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2>{{ business.name }}</h2>
+        <span class="badge {% if business.business_type == 'tcp' %}bg-info{% elif business.business_type == 'mipyme' %}bg-primary{% else %}bg-success{% endif %}">
+            {{ business.business_type|upper }}
+        </span>
+        <span class="badge {% if business.subscription_status == 'active' %}bg-success{% elif business.subscription_status == 'trial' %}bg-warning{% else %}bg-danger{% endif %}">
+            {{ business.subscription_status }}
+        </span>
+    </div>
+    <div>
+        <a href="{{ url_for('business.edit_business', business_id=business.id) }}" class="btn btn-outline-primary">
+            <i class="bi bi-pencil"></i> Editar
+        </a>
+        <a href="{{ url_for('business.partners', business_id=business.id) }}" class="btn btn-outline-secondary">
+            <i class="bi bi-people"></i> Socios
+        </a>
+        <a href="{{ url_for('business.activities', business_id=business.id) }}" class="btn btn-outline-secondary">
+            <i class="bi bi-list-task"></i> Actividades
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Información General</h5>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <tr>
+                        <th style="width: 200px;">Nombre Comercial:</th>
+                        <td>{{ business.name }}</td>
+                    </tr>
+                    {% if business.legal_name %}
+                    <tr>
+                        <th>Denominación Legal:</th>
+                        <td>{{ business.legal_name }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if business.tax_id %}
+                    <tr>
+                        <th>NIT:</th>
+                        <td>{{ business.tax_id }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if business.mercantile_registration %}
+                    <tr>
+                        <th>Inscripción Mercantil:</th>
+                        <td>{{ business.mercantile_registration }}</td>
+                    </tr>
+                    {% endif %}
+                    {% if business.description %}
+                    <tr>
+                        <th>Descripción:</th>
+                        <td>{{ business.description }}</td>
+                    </tr>
+                    {% endif %}
+                </table>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Ubicación</h5>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <tr>
+                        <th style="width: 200px;">Provincia:</th>
+                        <td>{{ business.province }}</td>
+                    </tr>
+                    <tr>
+                        <th>Municipio:</th>
+                        <td>{{ business.municipality }}</td>
+                    </tr>
+                    {% if business.address %}
+                    <tr>
+                        <th>Dirección:</th>
+                        <td>{{ business.address }}</td>
+                    </tr>
+                    {% endif %}
+                    <tr>
+                        <th>País:</th>
+                        <td>{{ business.country }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        {% if business.partners.count() > 0 %}
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Socios y Colaboradores</h5>
+                <a href="{{ url_for('business.partners', business_id=business.id) }}" class="btn btn-sm btn-outline-primary">
+                    Gestionar
+                </a>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    {% for partner in business.partners.limit(5).all() %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ partner.name }}
+                            <span class="badge bg-secondary">{{ partner.partner_type }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if business.activities.count() > 0 %}
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Actividades Económicas</h5>
+                <a href="{{ url_for('business.activities', business_id=business.id) }}" class="btn btn-sm btn-outline-primary">
+                    Gestionar
+                </a>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    {% for activity in business.activities.limit(5).all() %}
+                        <li class="list-group-item">
+                            {% if activity.code %}<code>{{ activity.code }}</code>{% endif %}
+                            {{ activity.name }}
+                            {% if activity.is_main %}<span class="badge bg-primary ms-2">Principal</span>{% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Contacto</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    {% if business.email %}
+                        <li class="mb-2"><i class="bi bi-envelope"></i> {{ business.email }}</li>
+                    {% endif %}
+                    {% if business.phone %}
+                        <li class="mb-2"><i class="bi bi-phone"></i> {{ business.phone }}</li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Suscripción</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <tr>
+                        <th>Estado:</th>
+                        <td>{{ business.subscription_status }}</td>
+                    </tr>
+                    <tr>
+                        <th>Cuota mensual:</th>
+                        <td>{{ business.monthly_fee }} CUP</td>
+                    </tr>
+                    <tr>
+                        <th>Trabajadores:</th>
+                        <td>{{ business.employee_count }}</td>
+                    </tr>
+                    <tr>
+                        <th>Creado:</th>
+                        <td>{{ business.created_at.strftime('%d/%m/%Y') }}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <a href="{{ url_for('business.dashboard') }}" class="btn btn-outline-secondary w-100 mb-2">
+                    <i class="bi bi-arrow-left"></i> Volver
+                </a>
+                <a href="{{ url_for('business.delete_business', business_id=business.id) }}" 
+                   class="btn btn-outline-danger w-100"
+                   onclick="return confirm('¿Estás seguro de eliminar este negocio?');">
+                    <i class="bi bi-trash"></i> Eliminar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
